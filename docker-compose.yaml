@@ -5,11 +5,11 @@ services:
       dockerfile: .docker/Dockerfile.main
       args:
         - NODE_VERSION=${NODE_VERSION:-24-alpine}
-        - PORT=${PORT:-3000}
+        - SERVER_PORT=${SERVER_PORT:-3000}
     container_name: mongodb-test-app
     restart: always
     ports:
-      - "${PORT:-3000}:${PORT:-3000}"
+      - "${SERVER_PORT:-3000}:${SERVER_PORT:-3000}"
     env_file:
       - .env
     depends_on:
@@ -25,6 +25,17 @@ services:
       - .env
     volumes:
       - mongodb_data:/data/db
+
+  mongodb-test-app-mongo-express:
+    image: mongo-express:${MONGO_EXPRESS_VERSION:-1-20-alpine3.17}
+    restart: always
+    container_name: mongodb-test-app-mongo-express
+    ports:
+      - ${MONGO_EXPRESS_HOST_PORT:-9191}:8081
+    env_file:
+      - .env
+    depends_on:
+      - mongodb-test-app-database
 
 volumes:
   mongodb_data:

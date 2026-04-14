@@ -7,6 +7,6 @@ const app = express()
 app.use(express.json())
 app.use("/api", loadRoutes())
 
-app.listen(env.PORT, () => {
-  console.log(`Server is running on port ${env.PORT}`)
+app.listen(env.SERVER_PORT, () => {
+  console.log(`Server is running on port ${env.SERVER_PORT}`)
 })

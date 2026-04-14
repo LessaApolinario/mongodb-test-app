@@ -23,6 +23,9 @@ RUN yarn install --production --frozen-lockfile && yarn cache clean
 
 COPY --from=builder /app/dist ./dist
 
-EXPOSE 3000
+ARG SERVER_PORT=3000
+ENV SERVER_PORT=${SERVER_PORT}
+
+EXPOSE ${SERVER_PORT}
 
 CMD ["yarn", "start"]
