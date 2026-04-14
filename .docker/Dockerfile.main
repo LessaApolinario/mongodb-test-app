@@ -1,16 +1,27 @@
 ARG NODE_VERSION=24-alpine
-FROM node:${NODE_VERSION}
+FROM node:${NODE_VERSION} AS builder
 
 WORKDIR /app
 
-COPY package.json . \
-  && yarn.lock .
+COPY package.json ./
+COPY yarn.lock ./
 
-RUN yarn install
+RUN yarn install --frozen-lockfile
 
 COPY . .
 
 RUN yarn build
+
+FROM node:${NODE_VERSION}
+
+WORKDIR /app
+
+COPY package.json ./
+COPY yarn.lock ./
+
+RUN yarn install --production --frozen-lockfile && yarn cache clean
+
+COPY --from=builder /app/dist ./dist
 
 EXPOSE 3000
 
