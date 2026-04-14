@@ -12,6 +12,8 @@ export class ProductMapper {
       name: document.name,
       price: document.price,
       description: document.description,
+      createdAt: document.createdAt ? document.createdAt : undefined,
+      updatedAt: document.updatedAt ? document.updatedAt : undefined,
     }
   }
 

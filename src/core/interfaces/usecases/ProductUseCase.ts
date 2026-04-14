@@ -1,7 +1,8 @@
+import { CreateProductRequest } from "../../@types/request/CreateProductRequest"
 import { Product } from "../../models/Product"
 
 export abstract class ProductUseCase {
-  abstract create(product: Product): Promise<Product>
+  abstract create(product: CreateProductRequest): Promise<Product>
   abstract fetch(): Promise<Product[]>
   abstract getById(id: string): Promise<Product | null>
   abstract update(

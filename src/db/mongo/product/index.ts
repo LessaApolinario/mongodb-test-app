@@ -1,16 +1,16 @@
+import { CreateProductRequest } from "../../../core/@types/request/CreateProductRequest"
 import { ProductRepository } from "../../../core/interfaces/repositories/ProductRepository"
 import { ProductMapper } from "../../../core/mappers/ProductMapper"
 import { Product } from "../../../core/models/Product"
-import { env } from "../../../core/utils/env"
 import { BaseMongoRepository } from "../BaseMongoRepository"
 
 export class ProductMongoRepository
   extends BaseMongoRepository
   implements ProductRepository
 {
-  async create(product: Product): Promise<Product> {
+  async create(product: CreateProductRequest): Promise<Product> {
     const collection = this.db.collection("products")
-    const result = await collection.insertOne(ProductMapper.toDocument(product))
+    const result = await collection.insertOne(product)
     return { ...product, id: result.insertedId.toString() }
   }
 
