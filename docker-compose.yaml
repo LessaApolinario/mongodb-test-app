@@ -1,0 +1,30 @@
+services:
+  mongodb-test-app:
+    build:
+      context: .
+      dockerfile: .docker/Dockerfile.main
+      args:
+        - NODE_VERSION=${NODE_VERSION:-24-alpine}
+        - PORT=${PORT:-3000}
+    container_name: mongodb-test-app
+    restart: always
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    env_file:
+      - .env
+    depends_on:
+      - mongodb-test-app-database
+
+  mongodb-test-app-database:
+    image: mongo:${MONGO_VERSION:-8.2.6}
+    restart: always
+    container_name: mongodb-test-app-database
+    ports:
+      - "${MONGO_HOST_PORT:-8200}:27017"
+    env_file:
+      - .env
+    volumes:
+      - mongodb_data:/data/db
+
+volumes:
+  mongodb_data:
